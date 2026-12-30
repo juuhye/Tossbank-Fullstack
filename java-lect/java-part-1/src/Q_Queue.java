@@ -45,9 +45,49 @@ public class Q_Queue {
         }
     }
 
+
+    // =========== [원형 큐] ===========
+    // 당기기 없이 front(꺼낼 위치), rear(넣을 위치)만 움직인다.
+    // 끝 칸 다음은 다시 0번 칸 -> (위치 + 1) % SIZE
+    static int[] cq = new int[SIZE];
+    static int front = 0, rear = 0, cqCount = 0;
+
+    public static void cqEnqueue(int value){
+        if(cqCount == SIZE){
+            System.out.println("원형 큐가 가득 찼습니다.");
+            return;
+        }
+
+        cq[rear] = value;
+        rear = (rear + 1) % SIZE;
+
+        cqCount++;
+    }
+
+    public static int cqDequeue(){
+        if(cqCount == 0){
+            System.out.println("원형 큐가 비어있습니다.");
+            return -1;
+        }
+
+        int value = cq[front];
+        front = (front + 1) % SIZE;
+        cqCount--;
+
+        return value;
+    }
+
+    public static void printCq(){
+        for(int i = 0; i < cqCount; i++){
+            System.out.print(cq[(front + i)/SIZE]);
+            if(i < cqCount - 1){
+                System.out.print(" ,");
+            }
+        }
+    }
+
     static void main() {
         System.out.println("=========== [큐] ===========");
-
         // 값을 넣는 것 -> enqueue
         enqueue(1);
         enqueue(2);
@@ -57,6 +97,19 @@ public class Q_Queue {
         printQueue();
         System.out.println("\ndequeue : " + dequeue());
         printQueue();
+
+
+
+        System.out.println("=========== [원형 큐] ===========");
+        for( int i = 1; i <= SIZE; i++ ) {
+            cqEnqueue(i);
+        }
+        System.out.println("cq dequeue : " + cqDequeue());
+        System.out.println("cq dequeue : " + cqDequeue());
+        cqEnqueue(6);
+        cqEnqueue(7);
+
+        printCq();
 
     }
 }
